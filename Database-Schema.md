@@ -42,5 +42,31 @@ Schema for PostgresQL using Sequelize ORM
 | `updatedAt` | datetime  | not null              |
 
 - A User can create many watchlists, which hold any number of stocks
-- Portfolio `belongsTo` `Users` association
-- Portfolio `belongsTo` `Stocks` association
+- Watchlist `belongsTo` `Users` association
+- Watchlist `hasMany` `Watchlist_Stocks` association
+
+## `Watchlist_Stocks` (Join Table)
+
+| column name | data type | details               |
+| :---------- | :-------: | :-------------------- |
+| `id`        |  integer  | not null, primary key |
+| `userId`    |  integer  | not null, foreign key |
+| `stockId`   |  integer  | not null, foreign key |
+
+- Each entry represents a stock in a given Watchlist
+- Watchlist_Stocks `belongsTo` `Watchlists` association
+- Watchlist_Stocks `belongsTo` `Stocks` association
+
+## `Stocks`
+
+| column name | data type | details                   |
+| :---------- | :-------: | :------------------------ |
+| `id`        |  integer  | not null, primary key     |
+| `ticker`    |  string   | not null, unique          |
+| `about`     |   text    | not null,                 |
+| `ceo`       |  string   | not null,                 |
+| `founded`   |   date    | not null, indexed, unique |
+
+- `ticker` or symbol name is unique
+- Stocks `hasMany` `Watchlist_Stocks` association
+- Stocks `hasMany` `Portfolios` association
