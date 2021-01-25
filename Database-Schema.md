@@ -3,21 +3,21 @@ Schema for PostgresQL using Sequelize ORM
 
 ## `Users`
 
-| column name      | data type | details                   |
-| :--------------- | :-------: | :------------------------ |
-| `id`             |  integer  | not null, primary key     |
-| `username`       |  string   | not null, unique          |
-| `firstname`      |  string   | not null,                 |
-| `lastName`       |  string   | not null,                 |
-| `email`          |  string   | not null, indexed, unique |
-| `hashedPassword` |  string   | not null                  |
-| `createdAt`      | datetime  | not null                  |
-| `updatedAt`      | datetime  | not null                  |
+| column name      | data type | details               |
+| :--------------- | :-------: | :-------------------- |
+| `id`             |  integer  | not null, primary key |
+| `username`       |  string   | not null, unique      |
+| `firstName`      |  string   | not null,             |
+| `lastName`       |  string   | not null,             |
+| `email`          |  string   | not null, unique      |
+| `hashedPassword` |  string   | not null              |
+| `createdAt`      | datetime  | not null              |
+| `updatedAt`      | datetime  | not null              |
 
 - `username` and `email` must be unique
 - User `hasMany` `Portfolios` association
 - User `hasMany` `Watchlists` association
-- User `hasMany` `Transactions`
+- BONUS: User `hasMany` `Transactions`
 
 ## `Portfolios`
 
@@ -60,14 +60,29 @@ Schema for PostgresQL using Sequelize ORM
 
 ## `Stocks`
 
-| column name | data type | details                   |
-| :---------- | :-------: | :------------------------ |
-| `id`        |  integer  | not null, primary key     |
-| `ticker`    |  string   | not null, unique          |
-| `about`     |   text    | not null,                 |
-| `ceo`       |  string   | not null,                 |
-| `founded`   |   date    | not null, indexed, unique |
+| column name | data type | details               |
+| :---------- | :-------: | :-------------------- |
+| `id`        |  integer  | not null, primary key |
+| `ticker`    |  string   | not null, unique      |
+| `about`     |   text    | not null,             |
+| `ceo`       |  string   | not null,             |
+| `founded`   |   date    | not null              |
 
 - `ticker` or symbol name is unique
 - Stocks `hasMany` `Watchlist_Stocks` association
 - Stocks `hasMany` `Portfolios` association
+- BONUS: Stocks `hasMany` `Transactions` association
+
+## BONUS: `Transactions`
+
+| column name       | data type | details               |
+| :---------------- | :-------: | :-------------------- |
+| `id`              |  integer  | not null, primary key |
+| `userId`          |  integer  | not null, foreign key |
+| `stockId`         |  integer  | not null, foreign key |
+| `transactionDate` | datetime  | not null              |
+| `sharesDiff`      |  integer  | not null              |
+
+- Each entry represents the difference in shares for a given stock bought/sold
+- Transactions `belongsTo` `Users` association
+- Transactions `belongsTo` `Stocks` association
