@@ -1,4 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
+[[images/Goemon_DB_Schema.png]]
 
 ## `Users`
 
